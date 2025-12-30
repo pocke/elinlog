@@ -1,4 +1,4 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://elinlog.pocke.me/'
 languageCode = 'ja-jp'
 title = 'Elinlog'
 theme = 'hugo-book'
