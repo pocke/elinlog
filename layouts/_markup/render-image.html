@@ -1,0 +1,11 @@
+{{- $destination := .Destination -}}
+{{- if .Page.Site.Params.BookPortableLinks -}}
+  {{- $destination = partial "docs/links/portable-image" . -}}
+{{- end -}}
+<figure class="image-figure">
+  <img src="{{ $destination | safeURL }}" alt="{{ .Text }}" {{ with .Title }}title="{{ . }}"{{ end }} class="lightbox-target" style="cursor: zoom-in;" />
+  {{- with .Text -}}
+  <figcaption>{{ . }}</figcaption>
+  {{- end -}}
+</figure>
+{{- /**/ -}}
