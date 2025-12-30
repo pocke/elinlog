@@ -1,0 +1,24 @@
+{{ define "main" }}
+<article class="markdown book-post">
+  <h1>
+    {{ partial "docs/title" . }}
+  </h1>
+  {{ partial "docs/post-meta" . }}
+  {{ with .Params.elin_version }}
+  <div class="text-small" style="margin-top: 0.5em;">
+    動作確認バージョン: <strong>{{ . }}</strong>
+  </div>
+  {{ end }}
+  <div class="book-post-content markdown-inner">
+    {{- .Content -}}
+  </div>
+</article>
+{{ end }}
+
+{{ define "toc" }}
+  {{ partial "docs/toc" . }}
+{{ end }}
+
+{{ define "footer" }}
+  {{ partial "docs/post-prev-next" . }}
+{{ end }}
