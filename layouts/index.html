@@ -1,0 +1,36 @@
+{{ define "main" }}
+<article class="markdown book-article">
+  <h1>{{ .Title }}</h1>
+
+  <p>{{ .Content }}</p>
+
+  <h2>最新記事</h2>
+  <ul>
+    {{ range first 10 (where .Site.RegularPages "Section" "posts") }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <span style="color: #666; font-size: 0.9em;">- {{ .Date.Format "2006-01-02" }}</span>
+    </li>
+    {{ end }}
+  </ul>
+
+  <h2>タグ一覧</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 0.5em;">
+    {{ range .Site.Taxonomies.tags }}
+    <a href="{{ .Page.RelPermalink }}" style="padding: 0.25em 0.75em; background: #f0f0f0; border-radius: 1em; text-decoration: none;">
+      {{ .Page.Title }} ({{ .Count }})
+    </a>
+    {{ end }}
+  </div>
+
+  <h2>関連リンク</h2>
+  <p>筆者が作成したサービスやMODへのリンクです。</p>
+  <ul>
+    <li><a href="https://elin.pocke.me/" target="_blank" rel="noopener">Elinキャラクタービューワー</a></li>
+    <li><a href="https://steamcommunity.com/profiles/76561198258272983/myworkshopfiles/?appid=2135150" target="_blank" rel="noopener">Steam Workshop (MOD)</a></li>
+  </ul>
+
+  <h2>筆者について</h2>
+  <p><a href="/profile/">プロフィールページ</a>をご覧ください。</p>
+</article>
+{{ end }}
