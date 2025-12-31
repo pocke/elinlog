@@ -9,6 +9,11 @@
     動作確認バージョン: <strong>{{ . }}</strong>
   </div>
   {{ end }}
+  {{ if in .Params.tags "解析" }}
+  <div style="margin-top: 1em; padding: 0.75em 1em; background: #fff3cd; border-left: 4px solid #ffc107; border-radius: 4px;">
+    <strong>注意:</strong> この記事はElinのデータ、コードなどを解析した情報を元に書かれています。プレイの楽しみを損なう情報が含まれている可能性があるため、閲覧は自己責任でお願いします。
+  </div>
+  {{ end }}
   <div class="book-post-content markdown-inner">
     {{- .Content -}}
   </div>
