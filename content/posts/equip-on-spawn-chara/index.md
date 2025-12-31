@@ -26,11 +26,11 @@ elin_version = 'EA 23.253'
 
 ### `Chara.RestockEquip`関数が呼ばれる条件
 
-`Chara.RestockEquip`は`Chara.OnCreate`関数から呼び出されています。これが呼び出される条件は`race.EQ.Length != 0 || !source.equip.IsEmpty()`のときです。[^2]
+`Chara.RestockEquip`は`Chara.OnCreate`関数から呼び出されています。この関数は`race.EQ.Length != 0 || !source.equip.IsEmpty()`のときに呼び出されます。[^2]
 
 [^2]: https://github.com/Elin-Modding-Resources/Elin-Decompiled/blob/6413215f4c59899e80dc892f79cb80e5acdc617c/Elin/Chara.cs#L1624-L1627
 
-`race.EQ`は、今のところ`all`が入っているか、空であるかのどちらかです。半数程度の種族が`all`を持っているようです。`all`があれば基本的に装備が生成され、でなければ生成されません。
+`race.EQ`は、現在`all`が入っているか、空であるかのどちらかです。半数程度の種族が`all`を持っているようです。`all`があれば基本的に装備が生成され、そうでなければ生成されません。
 
 `race.EQ`が空の種族でも、一部の種族は`source.equip`に装備情報が入っているため、装備が生成されます。
 `source.equip`はそのキャラクターがどのような種類の装備を持つか決めるための情報で、現在は遠隔武器を持つかどうかを決めるために主に使用されています。
@@ -85,7 +85,7 @@ case "adv_kiria":
 
 [^4]: https://github.com/Elin-Modding-Resources/Elin-Decompiled/blob/6413215f4c59899e80dc892f79cb80e5acdc617c/Elin/Chara.cs#L4876-L4889
 
-それ以外のキャラクターは`equip`フィールドによって判定されています(`Chara.RestockEquip`を呼ぶ判定をするのに使っているのと同じフィールドです)。
+それ以外のキャラクターは`equip`フィールドに基づいて遠隔武器が決定されます(`Chara.RestockEquip`を呼ぶ判定をするのに使っているのと同じフィールドです)。
 このフィールドは`Chara`と`Job`にそれぞれ存在しており、`Chara`の方が優先されます。[^5]
 
 [^5]: https://github.com/Elin-Modding-Resources/Elin-Decompiled/blob/6413215f4c59899e80dc892f79cb80e5acdc617c/Elin/Chara.cs#L4690-L4694
@@ -110,18 +110,18 @@ case "adv_kiria":
 キャラクターのレベルが高くなれば確率が上がるため、深層では基本的に全ての部位が埋まるようになるでしょう。
 
 以下では武器と防具に分けて装備の生成ロジックを解説します。
-なお以下の処理は種族がカオスシェイプの場合はやや異なった実装になります(増える部位に合わせて装備生成判定の回数が増えます)。
+なお、以下の処理は種族がカオスシェイプの場合はやや異なった実装になります(増える部位に合わせて装備生成判定の回数が増えます)。
 
 ### 武器の生成
 
-武器の生成は、`Chara`のタグと、`Job`の`weapon`フィールドに基づいて決まります。[^weapon]
+武器は、`Chara`のタグと`Job`の`weapon`フィールドに基づいて生成されます。[^weapon]
 
 [^weapon]: https://github.com/Elin-Modding-Resources/Elin-Decompiled/blob/6413215f4c59899e80dc892f79cb80e5acdc617c/Elin/Chara.cs#L4924-L4941
 
-まず`Chara`のタグに`boxer`が含まれる場合、格闘武器が生成されます。現在該当するのは毒の『ポイナ』、リザードマンの拳闘士、ミノタウロスの拳闘士のみです。
+まず、`Chara`のタグに`boxer`が含まれる場合、格闘武器が生成されます。現在該当するのは毒の『ポイナ』、リザードマンの拳闘士、ミノタウロスの拳闘士のみです。
 
 その他の場合、`Job`の`weapon`フィールドに基づいて武器が生成されます。このフィールドには武器のカテゴリが配列で格納されており、その中からランダムに選ばれた武器が生成されます。
-現時点での`Job`と`weapon`フィールドの対応は以下のとおりです。
+現在の`Job`と`weapon`フィールドの対応は以下のとおりです。
 
 | 職業 | weaponフィールドの値 |
 |------|---------------------|
@@ -147,7 +147,7 @@ case "adv_kiria":
 | なし | (空) |
 
 
-生成される武器の本数は基本的には1本ですが、二刀流スキルを持っているキャラクターの場合は1/2の確率で2本目が生成されます。[^dual]
+生成される武器の本数は基本的に1本ですが、二刀流スキルを持っているキャラクターの場合は1/2の確率で2本目が生成されます。[^dual]
 
 [^dual]: https://github.com/Elin-Modding-Resources/Elin-Decompiled/blob/6413215f4c59899e80dc892f79cb80e5acdc617c/Elin/Chara.cs#L4936-L4939
 
