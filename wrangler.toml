@@ -1,5 +1,7 @@
 name = "elinlog"
 compatibility_date = "2026-12-23"
+workers_dev = false
+preview_urls = false
 routes = [
   { pattern = "elin.pocke.me/blog", zone_name = "pocke.me" },
   { pattern = "elin.pocke.me/blog/*", zone_name = "pocke.me" },
