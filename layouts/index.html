@@ -31,12 +31,12 @@
   </ul>
 
   <h2>筆者について</h2>
-  <p><a href="/profile/">プロフィールページ</a>をご覧ください。</p>
+  <p><a href="{{ "profile/" | relURL }}">プロフィールページ</a>をご覧ください。</p>
 
   <h2>フィード</h2>
-  <p><a href="/index.xml">RSS</a>で更新情報を購読できます。</p>
+  <p><a href="{{ "index.xml" | relURL }}">RSS</a>で更新情報を購読できます。</p>
 
   <h2>ライセンス</h2>
-  <p><a href="/license/">ライセンスページ</a>をご覧ください。</p>
+  <p><a href="{{ "license/" | relURL }}">ライセンスページ</a>をご覧ください。</p>
 </article>
 {{ end }}

@@ -1,5 +1,6 @@
-baseURL = 'https://elinlog.pocke.me/'
+baseURL = 'https://elin.pocke.me/blog/'
+publishDir = 'public/blog'
 languageCode = 'ja-jp'
 title = 'Elinlog'
 theme = 'hugo-book'
-copyright = '© 2025 [Pocke](/profile) - [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([詳細](/license))'
+copyright = '© 2025 [Pocke](/blog/profile/) - [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([詳細](/blog/license/))'
