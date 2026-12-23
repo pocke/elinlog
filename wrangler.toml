@@ -1,0 +1,13 @@
+name = "elinlog"
+compatibility_date = "2026-12-23"
+workers_dev = false
+preview_urls = false
+routes = [
+  { pattern = "elin.pocke.me/blog", zone_name = "pocke.me" },
+  { pattern = "elin.pocke.me/blog/*", zone_name = "pocke.me" },
+]
+
+[assets]
+directory = "./public"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
