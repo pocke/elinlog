@@ -1,4 +1,4 @@
-name = "elinlog"
+name = "elinlog-workers"
 compatibility_date = "2026-12-23"
 workers_dev = false
 preview_urls = false
